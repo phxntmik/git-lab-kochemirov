@@ -1,37 +1,47 @@
-a = []
-try:
-    with open("lb15.txt", 'r', encoding='utf-8') as file:
+def matr(f):
+    a = []
+    with open(f, 'r', encoding='utf-8') as file:
         for s in file:
             if s.strip() == "":
                 continue
             try:
-                r = [int(x) for x in s.split()]
+                row = [int(x) for x in s.split()]
             except ValueError:
                 print("Ошибка: в строке не числа")
-                exit()
-            a.append(r)
-except FileNotFoundError:
-    print("Ошибка: файл lb15.txt не найден")
-    exit()
+                return None
+            a.append(row)
+    return a
 
-for i in range(len(a)):
-    for j in range(len(a[i])):
-        if a[i][j] > 0:
-            a[i][j] = -a[i][j]
-        elif a[i][j] < 0:
-            a[i][j] = 0
+def new_matr(a):
+    for i in range(len(a)):
+        for j in range(len(a[i])):
+            if a[i][j] > 0:
+                a[i][j] = -a[i][j]
+            elif a[i][j] < 0:
+                a[i][j] = 0
+    return a
 
-try:
-    with open("lb15_result.txt", 'w', encoding='utf-8') as file:
-        for r in a:
-            s = ' '.join(str(n) for n in r)
-            file.write(s + '\n')
-except Exception as err:
-    print("Ошибка записи в файл")
+def write_matrix(f, a):
+    with open(f, 'w', encoding='utf-8') as file:
+        for row in a:
+            file.write(' '.join(str(n) for n in row) + '\n')
 
-try:
-    with open("lb15_result.txt", 'r', encoding='utf-8') as file:
-        for r in file:
-            print(r.strip())
-except Exception as err:
-    print("Ошибка чтения результата")
+def main():
+    try:
+        a = matr("lb15.txt")
+    except FileNotFoundError:
+        print("Ошибка: файл lb15.txt не найден")
+        return
+    if a is None:
+        return
+    print("Исходная матрица:")
+    for row in a:
+        print(row)
+    new = new_matr(a)
+    write_matrix("lb15_result.txt", new)
+    print("Результат:")
+    for row in new:
+        print(row)
+
+if __name__ == "__main__":
+    main()

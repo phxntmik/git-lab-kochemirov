@@ -12,7 +12,7 @@ print(list(cities.keys()))
 for city in cities:
     print(city, cities[city])
 
-s = input("Введите город: ")
+s = input("Введите название города: ").strip().title()
 if s in cities:
     print("Население:", cities[s])
 else:

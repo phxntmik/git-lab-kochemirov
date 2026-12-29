@@ -7,8 +7,20 @@ points = {
     'J': 8, 'X': 8,
     'Q': 10, 'Z': 10
 }
-f = open().read().strip().upper()
+
+try:
+    with open("word.txt", "r", encoding="utf-8") as f:
+        word = f.read().strip().upper()
+except FileNotFoundError:
+    print("Ошибка: файл word.txt не найден")
+    exit()
+
+if not word:
+    print("Ошибка: файл со словом пуст")
+    exit()
+
 sm = 0
-for sl in f:
-    sm += points.get(sl, 0)
-print(sm)
+for letter in word:
+    sm += points.get(letter, 0)
+
+print(f"Слово: {word}, очки: {sm}")

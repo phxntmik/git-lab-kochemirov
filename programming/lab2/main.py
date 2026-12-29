@@ -8,19 +8,24 @@ points = {
     'Q': 10, 'Z': 10
 }
 
-try:
-    with open("word.txt", "r", encoding="utf-8") as f:
-        word = f.read().strip().upper()
-except FileNotFoundError:
-    print("Ошибка: файл word.txt не найден")
-    exit()
+def calculate_score(word, table):
+    total = 0
+    for letter in word:
+        total += table.get(letter, 0)
+    return total
 
-if not word:
-    print("Ошибка: файл со словом пуст")
-    exit()
+def main():
+    try:
+        with open("word.txt", "r", encoding="utf-8") as f:
+            word = f.read().strip().upper()
+    except FileNotFoundError:
+        print("Ошибка: файл не найден")
+        return
+    if not word:
+        print("Ошибка: файл со словом пуст")
+        return
+    score = calculate_score(word, points)
+    print(f"Слово: {word}, очки: {score}")
 
-sm = 0
-for letter in word:
-    sm += points.get(letter, 0)
-
-print(f"Слово: {word}, очки: {sm}")
+if __name__ == "__main__":
+    main()

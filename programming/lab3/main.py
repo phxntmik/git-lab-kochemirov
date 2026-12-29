@@ -4,14 +4,15 @@ try:
         for s in file:
             if s.strip() == "":
                 continue
-            r = [int(x) for x in s.split()]
+            try:
+                r = [int(x) for x in s.split()]
+            except ValueError:
+                print("Ошибка: в строке не числа")
+                exit()
             a.append(r)
-except Exception as err:
-    print("Ошибка чтения файла")
+except FileNotFoundError:
+    print("Ошибка: файл lb15.txt не найден")
     exit()
-
-for r in a:
-    print(r)
 
 for i in range(len(a)):
     for j in range(len(a[i])):
@@ -19,9 +20,6 @@ for i in range(len(a)):
             a[i][j] = -a[i][j]
         elif a[i][j] < 0:
             a[i][j] = 0
-
-for r in a:
-    print(r)
 
 try:
     with open("lb15_result.txt", 'w', encoding='utf-8') as file:

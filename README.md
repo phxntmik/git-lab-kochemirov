@@ -8,3 +8,4 @@
 - Репозиторий: https://github.com/phxntmik/git-lab-kochemirov
 
 Статус проекта: основная стабильная версия (ветка main).
+

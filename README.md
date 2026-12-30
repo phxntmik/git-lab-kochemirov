@@ -9,3 +9,7 @@
 
 Статус проекта: основная стабильная версия (ветка main).
 
+## Пройденные курсы
+
+- [Основы Git и GitHub](certificates/course-1.pdf) — Stepik
+- [Система контроля версий. Git/Gitlab](certificates/course-2.pdf) — Stepik

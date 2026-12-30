@@ -13,3 +13,13 @@
 
 - [Основы Git и GitHub](certificates/course-1.pdf) — Stepik
 - [Система контроля версий. Git/Gitlab](certificates/course-2.pdf) — Stepik
+
+## Структура репозитория
+
+- `informatics/labs/lab1` — реферат о генеративных нейросетях.
+- `informatics/labs/lab2` — лабораторная по таблицам Microsoft Word.
+- `programming/lab1` — словарь городов и населения.
+- `programming/lab2` — подсчёт очков Scrabble.
+- `programming/lab3` — обработка матрицы из файла.
+- `certificates/` — сертификаты онлайн-курсов.
+- `docs/index.html` — страница проекта GitHub Pages.

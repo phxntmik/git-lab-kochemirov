@@ -5,6 +5,10 @@
 **Выполнил:** Кочемиров Дмитрий, группа ФМ-11-26  
 **Проверил:** ст. преподаватель Сидорова Е.Б.
 
+## Сайт проекта (GitHub Pages)
+
+https://phxntmik.github.io/git-lab-kochemirov/
+
 - Репозиторий: https://github.com/phxntmik/git-lab-kochemirov
 
 Статус проекта: основная стабильная версия (ветка main).
